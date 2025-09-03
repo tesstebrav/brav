@@ -1,0 +1,152 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root{--bg:#0b0b0c;--muted:#9ca3af;--gold1:#f59e0b;--gold2:#fde68a}
+html,body{background:var(--bg);color:#e5e7eb;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Playfair Display',serif}
+.font-serif{font-family:'Playfair Display', Georgia, serif}
+.gold-gradient{background:linear-gradient(90deg,var(--gold1),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.06)}
+.ring-muted{box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06)}
+</style>
+<title>Produto — Charuto & Cia</title></head><body>
+<header class="sticky top-0 z-40 bg-[#0b0b0c]/80 backdrop-blur border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-yellow-200 shadow"></div>
+      <a href="index.html" class="text-lg font-semibold tracking-wide">Charuto &amp; Cia</a>
+    </div>
+    <nav class="hidden md:flex items-center gap-6 text-sm text-gray-300">
+      <a href="index.html" class="hover:text-amber-400">Início</a>
+      <a href="catalog.html" class="hover:text-amber-400">Catálogo</a>
+      <a href="bestsellers.html" class="hover:text-amber-400">Mais vendidos</a>
+      <a href="promotions.html" class="hover:text-amber-400">Promoções</a>
+      <a href="contact.html" class="hover:text-amber-400">Contato</a>
+    </nav>
+    <div class="hidden md:flex items-center gap-3">
+      <div class="relative">
+        <input id="globalSearch" placeholder="Buscar" class="w-52 bg-transparent ring-muted rounded-xl py-2 pl-9 pr-3 placeholder-gray-500 text-sm focus:outline-none" />
+        <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" viewBox="0 0 24 24" fill="none">
+          <path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <a href="cart.html" class="relative p-2 rounded-xl ring-muted hover:bg-white/5 transition" aria-label="Carrinho">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M3 3h2l.4 2M7 13h9l3-8H6.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
+        <span id="cartCount" class="absolute -top-1 -right-1 bg-amber-400 text-black text-[10px] font-bold rounded-full px-1.5 py-0.5">0</span>
+      </a>
+      <a href="profile.html" class="p-2 rounded-xl ring-muted hover:bg-white/5 transition">Conta</a>
+    </div>
+    <button id="menuBtn" class="md:hidden p-2 rounded-xl ring-muted">☰</button>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-10">
+  <div id="productDetail" class="grid md:grid-cols-2 gap-6"></div>
+</main>
+
+<footer class="border-t border-white/10 mt-12">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid md:grid-cols-4 gap-8 text-sm">
+    <div>
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-yellow-200"></div>
+        <span class="font-semibold">Charuto &amp; Cia</span>
+      </div>
+      <p class="text-gray-400">Elevando cada sessão com elegância.</p>
+    </div>
+    <div>
+      <div class="text-amber-400 font-semibold mb-2">Categorias</div>
+      <ul class="space-y-1 text-gray-400">
+        <li><a class="hover:text-amber-400" href="catalog.html#umidores">Umidores</a></li>
+        <li><a class="hover:text-amber-400" href="catalog.html#cortadores">Cortadores</a></li>
+        <li><a class="hover:text-amber-400" href="catalog.html#cinzeiros">Cinzeiros</a></li>
+        <li><a class="hover:text-amber-400" href="catalog.html#acessorios">Acessórios</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-amber-400 font-semibold mb-2">Institucional</div>
+      <ul class="space-y-1 text-gray-400">
+        <li><a class="hover:text-amber-400" href="about.html">Sobre</a></li>
+        <li><a class="hover:text-amber-400" href="contact.html">Contato</a></li>
+        <li><a class="hover:text-amber-400" href="#">Política de privacidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="text-amber-400 font-semibold mb-2">Atendimento</div>
+      <p class="text-gray-400">Seg–Sex 9h–18h</p>
+      <p class="text-gray-400">suporte@exemplo.com</p>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 py-4 text-xs text-gray-500 flex items-center justify-between">
+      <span>© 2025 Charuto &amp; Cia • Todos os direitos reservados</span>
+      <a class="hover:text-amber-400" href="#">Termos de uso</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sample products dataset used across pages
+const PRODUCTS = [
+  {id:1, sku:'UMD-01', title:'Umidor Clássico 50', price:499.9, img:'https://images.unsplash.com/photo-1520975873098-8bdf1537e87d?q=80&w=1200&auto=format&fit=crop', category:'umidores', desc:'Umidor em cedro espanhol para 50 charutos.'},
+  {id:2, sku:'CRT-01', title:'Cortador Duplo Aço', price:79.9, img:'https://images.unsplash.com/photo-1515165562835-c3c2b9f3b6a5?q=80&w=1200&auto=format&fit=crop', category:'cortadores', desc:'Corte preciso em lâmina dupla.'},
+  {id:3, sku:'CNZ-01', title:'Cinzeiro de Cerâmica', price:129.9, img:'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop', category:'cinzeiros', desc:'Design moderno e resistente ao calor.'},
+  {id:4, sku:'ACS-01', title:'Higrômetro Digital', price:59.9, img:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop', category:'acessorios', desc:'Monitore a umidade do seu umidor.'}
+];
+
+function formatPrice(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+
+// CART (localStorage)
+function getCart(){ return JSON.parse(localStorage.getItem('cart_v1')||'{}'); }
+function saveCart(c){ localStorage.setItem('cart_v1', JSON.stringify(c)); updateCartCount(); }
+function addToCart(id, qty=1){
+  const c = getCart();
+  c[id] = (c[id]||0) + qty;
+  saveCart(c);
+  alert('Produto adicionado ao carrinho');
+}
+function removeFromCart(id){
+  const c = getCart(); delete c[id]; saveCart(c);
+}
+function updateCartCount(){
+  const c = getCart(); const total = Object.values(c).reduce((s,n)=>s+n,0);
+  const el = document.getElementById('cartCount'); if(el) el.textContent = total;
+}
+document.addEventListener('DOMContentLoaded', ()=>{ updateCartCount(); });
+
+// Small helper to render product cards into a container
+function renderProducts(containerSelector, list){
+  const cont = document.querySelector(containerSelector);
+  if(!cont) return;
+  cont.innerHTML = '';
+  list.forEach(p=>{
+    const div = document.createElement('div'); div.className='card rounded-2xl p-4';
+    div.innerHTML = `
+      <div class="aspect-[4/3] rounded-xl bg-cover bg-center ring-muted" style="background-image:url('${p.img}')"></div>
+      <div class="mt-3">
+        <h4 class="font-medium">${p.title}</h4>
+        <p class="text-sm text-gray-400">${p.desc}</p>
+        <div class="mt-2 flex items-center justify-between">
+          <span class="text-amber-400 font-semibold">${'${'}formatPrice(p.price)${'}'}</span>
+          <div class="flex gap-2">
+            <a href="product.html?id=${'${'}p.id${'}'}" class="px-3 py-1.5 rounded-lg ring-muted hover:bg-white/5 text-sm">Ver</a>
+            <button onclick="addToCart(${ '${' }p.id${ '}' })" class="px-3 py-1.5 rounded-lg ring-muted hover:bg-white/5 text-sm">Comprar</button>
+          </div>
+        </div>
+      </div>
+    `;
+    cont.appendChild(div);
+  });
+}
+</script>
+
+<script>
+function qParam(name){ var p = new URLSearchParams(location.search); return p.get(name); }
+document.addEventListener('DOMContentLoaded', function(){
+  var id = parseInt(qParam('id')||'0',10);
+  var p = PRODUCTS.find(function(x){ return x.id===id; });
+  var el = document.getElementById('productDetail');
+  if(!p){ el.innerHTML='<p>Produto não encontrado.</p>'; return; }
+  el.innerHTML = '<div><div class="rounded-xl overflow-hidden card"><img src="'+p.img+'" alt="'+p.title+'" class="w-full h-96 object-cover"></div></div><div><h1 class="text-2xl font-serif font-bold">'+p.title+'</h1><p class="text-gray-400 mt-2">'+p.desc+'</p><div class="mt-4"><span class="text-amber-400 text-xl font-semibold">'+formatPrice(p.price)+'</span></div><div class="mt-6 flex gap-3"><button onclick="addToCart('+p.id+')" class="px-5 py-2.5 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-200 text-black font-semibold">Adicionar ao carrinho</button><a href="catalog.html" class="px-5 py-2.5 rounded-xl ring-muted">Voltar</a></div></div>';
+});
+</script></body></html>
